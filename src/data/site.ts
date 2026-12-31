@@ -77,6 +77,14 @@ export const projectArchive = [
 
 export const writings: Writing[] = [
   {
+    title: "Why Log-Odds in the First Place?",
+    date: "December 2026",
+    summary: "From Bernoulli likelihood to the geometry of logistic regression.",
+    href: "/blog/posts/logistic-regression",
+    kind: "Technical essay",
+    action: "Read the essay",
+  },
+  {
     title: "Diffusion and Flow Models, from Scratch",
     date: "2026",
     summary:
@@ -131,4 +139,3 @@ export const contactLinks = [
 
 /* Colour theme, set on <html>. "paper" is the light theme in globals.css; "dark" is the original palette. */
 export const look: { theme: "dark" | "paper" } = { theme: "paper" };
-
