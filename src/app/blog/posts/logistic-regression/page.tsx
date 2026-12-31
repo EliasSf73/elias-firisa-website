@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LaTeX } from "@/components/LaTeX";
-import { Odds, CrossEntropy, Curvature, Separation, Training } from "./Figures";
+import { Odds, CrossEntropy, Curvature, Training } from "./Figures";
 import "./article.css";
 
 const base = process.env.NODE_ENV === "production" ? "/elias-firisa-website" : "";
@@ -372,156 +372,13 @@ A'(\eta)&=\frac{\sum_y T(y)h(y)e^{\eta T(y)}}{\sum_y h(y)e^{\eta T(y)}}\\
     <p>The quadratic form gives us the second derivative of the loss along the direction <LaTeX math={String.raw`v`} />.</p>
     <p>When we establish that this expression is nonnegative for every direction at every parameter vector, we're showing that every one-dimensional restriction of the loss is convex.</p>
     <Curvature />
-    <h2>7. Can different weights produce exactly the same predictions?</h2>
-    <p>Let's say I accidentally entered my friend's study hours twice while preparing the dataset.</p>
-    <p>For simplicity, we'll temporarily ignore the remaining features and the intercept.</p>
-    <div className="scroll-table" tabIndex={0}><table><thead><tr><th scope="col">Course</th><th scope="col">Study hours</th><th scope="col">Study hours (again)</th><th scope="col">Passed</th></tr></thead><tbody>
-      <tr><td>Calculus</td><td>2</td><td>2</td><td>0</td></tr>
-      <tr><td>Physics</td><td>4</td><td>4</td><td>0</td></tr>
-      <tr><td>Probability</td><td>3</td><td>3</td><td>1</td></tr>
-      <tr><td>Linear Algebra</td><td>7</td><td>7</td><td>1</td></tr>
-      <tr><td>Machine Learning</td><td>8</td><td>8</td><td>1</td></tr>
-      <tr><td>Statistics</td><td>6</td><td>6</td><td>0</td></tr>
-    </tbody></table></div>
-    <p>Our design matrix is</p>
-    <LaTeX displayMode math={String.raw`X=\begin{bmatrix}2&2\\4&4\\3&3\\7&7\\8&8\\6&6\end{bmatrix}.`} />
-    <p>Consider two different parameter vectors.</p>
-    <LaTeX displayMode math={String.raw`w_A=\begin{bmatrix}2\\-1\end{bmatrix},\qquad w_B=\begin{bmatrix}0.5\\0.5\end{bmatrix}.`} />
-    <p>Do these two models produce the same predictions?</p>
-    <p>For arbitrary inputs,</p>
-    <LaTeX displayMode math={String.raw`z_A=2x_1-x_2`} />
-    <p>and</p>
-    <LaTeX displayMode math={String.raw`z_B=0.5x_1+0.5x_2.`} />
-    <p>They are equal only when</p>
-    <LaTeX displayMode math={String.raw`x_1=x_2.`} />
-    <p>But that's exactly the situation we have created.</p>
-    <p>For every observation in our dataset,</p>
-    <LaTeX displayMode math={String.raw`x_1=x_2=x.`} />
-    <p>Therefore,</p>
-    <LaTeX displayMode math={String.raw`z=(w_1+w_2)x.`} />
-    <p>Both parameter vectors give us</p>
-    <LaTeX displayMode math={String.raw`z_A=z_B=x.`} />
-    <p>Consequently, they produce identical logits, identical predicted probabilities and identical losses.</p>
-    <p>In fact, any parameter vector satisfying</p>
-    <LaTeX displayMode math={String.raw`w_1+w_2=1`} />
-    <p>will produce the same predictions as these two models.</p>
-    <p>The data provide information about the sum of the two weights. They provide no information about how that sum should be distributed between them.</p>
-    <p>This is an example of <strong>non-identifiability</strong>.</p>
-    <h3>The null space of the design matrix</h3>
-    <p>Consider the vector</p>
-    <LaTeX displayMode math={String.raw`v=\begin{bmatrix}1\\-1\end{bmatrix}.`} />
-    <p>Multiplying by <LaTeX math={String.raw`X`} />,</p>
-    <LaTeX displayMode math={String.raw`Xv=\begin{bmatrix}2&2\\4&4\\3&3\\7&7\\8&8\\6&6\end{bmatrix}\begin{bmatrix}1\\-1\end{bmatrix}=\begin{bmatrix}0\\0\\0\\0\\0\\0\end{bmatrix}.`} />
-    <p>Therefore,</p>
-    <LaTeX displayMode math={String.raw`v\in\operatorname{Null}(X).`} />
-    <p>For any scalar <LaTeX math={String.raw`t`} />,</p>
-    <LaTeX displayMode math={String.raw`\begin{aligned}X(w+tv)&=Xw+tXv\\&=Xw.\end{aligned}`} />
-    <p>It follows that</p>
-    <LaTeX displayMode math={String.raw`J(w+tv)=J(w).`} />
-    <p>We can move arbitrarily far along this direction without changing the loss.</p>
-    <p>What does the Hessian tell us about this direction?</p>
-    <LaTeX displayMode math={String.raw`\begin{aligned}v^\top Hv&=\frac1n(Xv)^\top D(Xv)\\&=0.\end{aligned}`} />
-    <p>We've found a direction along which the loss is completely flat.</p>
-    <h3>Convexity versus strict convexity</h3>
-    <p>For any finite parameter vector,</p>
-    <LaTeX displayMode math={String.raw`0<p_i<1.`} />
-    <p>Consequently,</p>
-    <LaTeX displayMode math={String.raw`p_i(1-p_i)>0,`} />
-    <p>which means that <LaTeX math={String.raw`D`} /> is positive definite.</p>
-    <p>Recall that</p>
-    <LaTeX displayMode math={String.raw`v^\top Hv=\frac1n\sum_{i=1}^{n}p_i(1-p_i)(x_i^\top v)^2.`} />
-    <p>This expression can be zero only if</p>
-    <LaTeX displayMode math={String.raw`Xv=0.`} />
-    <p>Hence,</p>
-    <LaTeX displayMode math={String.raw`\boxed{\operatorname{Null}(H)=\operatorname{Null}(X)}`} />
-    <p>If <LaTeX math={String.raw`X`} /> has full column rank, the only vector satisfying <LaTeX math={String.raw`Xv=0`} /> is the zero vector.</p>
-    <p>Therefore,</p>
-    <LaTeX displayMode math={String.raw`v^\top Hv>0\qquad\forall v\neq0.`} />
-    <p>The Hessian is positive definite, and the objective is strictly convex.</p>
-    <p>More generally, if</p>
-    <LaTeX displayMode math={String.raw`\operatorname{rank}(X)=k<d,`} />
-    <p>then by the rank-nullity theorem,</p>
-    <LaTeX displayMode math={String.raw`\dim\operatorname{Null}(X)=d-k.`} />
-    <p>There are <LaTeX math={String.raw`d-k`} /> independent parameter directions along which the predicted probabilities remain unchanged.</p>
-    <h2>8. Does a strictly convex loss guarantee that we have a solution?</h2>
-    <p>Let's return to our original dataset.</p>
-    <p>There is something a little suspicious about the attendance column.</p>
-    <div className="scroll-table" tabIndex={0}><table><thead><tr><th scope="col">Course</th><th scope="col">Attendance (%)</th><th scope="col">Passed</th></tr></thead><tbody>
-      <tr><td>Calculus</td><td>60</td><td>0</td></tr>
-      <tr><td>Physics</td><td>75</td><td>0</td></tr>
-      <tr><td>Statistics</td><td>80</td><td>0</td></tr>
-      <tr><td>Linear Algebra</td><td>85</td><td>1</td></tr>
-      <tr><td>Probability</td><td>90</td><td>1</td></tr>
-      <tr><td>Machine Learning</td><td>95</td><td>1</td></tr>
-    </tbody></table></div>
-    <p>Apparently, my friend could have saved himself the trouble of studying and just attended lectures.</p>
-    <p>At least that's what these six observations might lead us to believe.</p>
-    <p>Consider a logistic regression model using attendance alone.</p>
-    <LaTeX displayMode math={String.raw`p_i=\sigma(w a_i+b)`} />
-    <p>where <LaTeX math={String.raw`a_i`} /> represents attendance.</p>
-    <p>Choose the parameters</p>
-    <LaTeX displayMode math={String.raw`w=c,\qquad b=-82.5c`} />
-    <p>for some <LaTeX math={String.raw`c>0`} />.</p>
-    <p>Then</p>
-    <LaTeX displayMode math={String.raw`p_i=\sigma(c(a_i-82.5)).`} />
-    <p>For every exam he passed,</p>
-    <LaTeX displayMode math={String.raw`a_i-82.5>0.`} />
-    <p>For every exam he failed,</p>
-    <LaTeX displayMode math={String.raw`a_i-82.5<0.`} />
-    <p>What happens as we increase <LaTeX math={String.raw`c`} />?</p>
-    <div className="scroll-table" tabIndex={0}><table><thead><tr><th scope="col">Course</th><th scope="col">Attendance</th><th scope="col">Actual outcome</th><th scope="col"><LaTeX math={String.raw`c=0.1`} /></th><th scope="col"><LaTeX math={String.raw`c=1`} /></th><th scope="col"><LaTeX math={String.raw`c=5`} /></th></tr></thead><tbody>
-      <tr><td>Physics</td><td>75</td><td>0</td><td>0.321</td><td>0.00055</td><td>≈0</td></tr>
-      <tr><td>Statistics</td><td>80</td><td>0</td><td>0.438</td><td>0.076</td><td>≈0</td></tr>
-      <tr><td>Linear Algebra</td><td>85</td><td>1</td><td>0.562</td><td>0.924</td><td>≈1</td></tr>
-      <tr><td>Probability</td><td>90</td><td>1</td><td>0.679</td><td>0.99945</td><td>≈1</td></tr>
-    </tbody></table></div>
-    <p>The classification boundary remains at 82.5%.</p>
-    <p>However, the model becomes increasingly confident in its predictions.</p>
-    <p>As <LaTeX math={String.raw`c\to\infty`} />,</p>
-    <LaTeX displayMode math={String.raw`p_i\to\begin{cases}1,&y_i=1\\0,&y_i=0.\end{cases}`} />
-    <p>Consequently,</p>
-    <LaTeX displayMode math={String.raw`J(w,b)\to0.`} />
-    <p>But for any finite <LaTeX math={String.raw`c`} />,</p>
-    <LaTeX displayMode math={String.raw`0<p_i<1,`} />
-    <p>so the loss remains strictly positive.</p>
-    <p>Thus,</p>
-    <LaTeX displayMode math={String.raw`\inf_{w,b}J(w,b)=0,`} />
-    <p>but no finite parameter vector attains this value.</p>
-    <p>This is the problem of <strong>complete separation</strong>.</p>
-    <p>Interestingly, the original design matrix with all four features and the intercept has full column rank. Its logistic regression objective is strictly convex, yet it has no finite minimizer.</p>
-    <p>Strict convexity guarantees <strong>at most one minimizer</strong>. It doesn't guarantee that a minimizer exists.</p>
-    <Separation />
-    <h2>9. What happens if we train a model with duplicate features?</h2>
-    <p>Let's go back to our duplicated study-hours example.</p>
-    <p>Suppose I initialize the weights as</p>
-    <LaTeX displayMode math={String.raw`w_1^{(0)}=2,\qquad w_2^{(0)}=-1.`} />
-    <p>Will gradient descent eventually realize that the two features contain exactly the same information and assign equal weights to them?</p>
-    <p>Recall that</p>
-    <LaTeX displayMode math={String.raw`\frac{\partial J}{\partial w_j}=\frac1n\sum_{i=1}^{n}(p_i-y_i)x_{ij}.`} />
-    <p>Since the two feature columns are identical,</p>
-    <LaTeX displayMode math={String.raw`\frac{\partial J}{\partial w_1}=\frac{\partial J}{\partial w_2}.`} />
-    <p>Let's denote this common gradient by <LaTeX math={String.raw`g_t`} />.</p>
-    <p>The gradient descent updates are</p>
-    <LaTeX displayMode math={String.raw`\begin{aligned}w_1^{(t+1)}&=w_1^{(t)}-\alpha g_t\\w_2^{(t+1)}&=w_2^{(t)}-\alpha g_t.\end{aligned}`} />
-    <p>Subtracting the two equations,</p>
-    <LaTeX displayMode math={String.raw`w_1^{(t+1)}-w_2^{(t+1)}=w_1^{(t)}-w_2^{(t)}.`} />
-    <p>Applying this recursively,</p>
-    <LaTeX displayMode math={String.raw`\boxed{w_1^{(t)}-w_2^{(t)}=w_1^{(0)}-w_2^{(0)}}`} />
-    <p>In our case,</p>
-    <LaTeX displayMode math={String.raw`w_1^{(t)}-w_2^{(t)}=3.`} />
-    <p>I could train this model for a million iterations using ordinary gradient descent, and the difference between the two weights would remain exactly 3 in exact arithmetic.</p>
-    <p>Why?</p>
-    <p>The gradient lies in the column space of <LaTeX math={String.raw`X^\top`} />, which is orthogonal to the null space of <LaTeX math={String.raw`X`} />.</p>
-    <p>For any <LaTeX math={String.raw`v\in\operatorname{Null}(X)`} />,</p>
-    <LaTeX displayMode math={String.raw`\begin{aligned}v^\top\nabla J(w)&=\frac1n v^\top X^\top(p-y)\\&=\frac1n(Xv)^\top(p-y)\\&=0.\end{aligned}`} />
-    <p>Gradient descent therefore preserves the component of the initialization lying in the null space of the design matrix.</p>
-    <h2>10. L2 regularization</h2>
+    <h2>7. L2 regularization</h2>
     <p>Consider the regularized objective</p>
     <LaTeX displayMode math={String.raw`J_\lambda(w)=J(w)+\frac{\lambda}{2}\|w\|_2^2,\qquad\lambda>0.`} />
     <p>For simplicity, we'll regularize all parameters, including the intercept whenever it is present.</p>
-    <p>Recall our two parameter vectors.</p>
+    <p>Suppose I accidentally enter my friend’s study hours twice. Using just those two columns and no intercept, the logit becomes <LaTeX math={String.raw`z=(w_1+w_2)x`} />, where <LaTeX math={String.raw`x`} /> is the number of hours he studied. Consider these two weight vectors.</p>
     <LaTeX displayMode math={String.raw`w_A=(2,-1)^\top,\qquad w_B=(0.5,0.5)^\top.`} />
-    <p>Both produce identical predictions on our duplicated-feature dataset.</p>
+    <p>Both give the same predictions because their weights add up to 1.</p>
     <p>However,</p>
     <LaTeX displayMode math={String.raw`\|w_A\|_2^2=2^2+(-1)^2=5`} />
     <p>whereas</p>
@@ -549,76 +406,16 @@ A'(\eta)&=\frac{\sum_y T(y)h(y)e^{\eta T(y)}}{\sum_y h(y)e^{\eta T(y)}}\\
     <p>Therefore,</p>
     <LaTeX displayMode math={String.raw`\lim_{\|w\|\to\infty}J_\lambda(w)=\infty.`} />
     <p>The regularized objective is continuous, coercive and strongly convex. It consequently has a unique finite minimizer.</p>
-    <p>This also resolves the problem we encountered with the attendance feature. We can no longer reduce the objective indefinitely by increasing the magnitude of the separating weights.</p>
     <h3>What happens to the difference between the weights?</h3>
-    <p>The regularized gradient descent updates become</p>
+    <p>Since the columns are identical, both weights have the same partial derivative of the unregularized loss. Call it <LaTeX math={String.raw`g_t`} />. With learning rate <LaTeX math={String.raw`\alpha`} />, the regularized updates are</p>
     <LaTeX displayMode math={String.raw`\begin{aligned}w_1^{(t+1)}&=w_1^{(t)}-\alpha(g_t+\lambda w_1^{(t)})\\w_2^{(t+1)}&=w_2^{(t)}-\alpha(g_t+\lambda w_2^{(t)}).\end{aligned}`} />
     <p>Subtracting the two equations,</p>
     <LaTeX displayMode math={String.raw`w_1^{(t+1)}-w_2^{(t+1)}=(1-\alpha\lambda)(w_1^{(t)}-w_2^{(t)}).`} />
     <p>Applying this recursively,</p>
     <LaTeX displayMode math={String.raw`\boxed{w_1^{(t)}-w_2^{(t)}=(1-\alpha\lambda)^t(w_1^{(0)}-w_2^{(0)})}`} />
     <p>For <LaTeX math={String.raw`0<\alpha\lambda<2`} />, the difference converges to zero.</p>
-    <p>We can now compare the two cases.</p>
-    <div className="scroll-table" tabIndex={0}><table><thead><tr><th scope="col"> </th><th scope="col">Ordinary logistic regression</th><th scope="col">L2-regularized logistic regression</th></tr></thead><tbody>
-      <tr><td>Weight difference</td><td>Remains constant</td><td>Decays geometrically for suitable step sizes</td></tr>
-      <tr><td>Curvature along the null space</td><td>Zero</td><td><LaTeX math={String.raw`\lambda`} /></td></tr>
-      <tr><td>Uniqueness of parameters</td><td>Depends on the design matrix and existence of a solution</td><td>Guaranteed</td></tr>
-      <tr><td>Finite solution under complete separation</td><td>No</td><td>Yes</td></tr>
-    </tbody></table></div>
+    <p>Setting <LaTeX math={String.raw`\lambda=0`} /> leaves the initial difference unchanged.</p>
     <Training />
-    <h2>11. A small experiment in NumPy</h2>
-    <p>Let's verify our last result numerically.</p>
-    <p>We'll use the same six exams, duplicate the study-hours feature and include an intercept.</p>
-    <pre><code>{`import numpy as np
-
-hours = np.array([2, 4, 3, 7, 8, 6], dtype=float)
-scores = np.array([42, 58, 72, 85, 91, 55])
-
-y = (scores >= 60).astype(float)
-
-X = np.column_stack([
-    hours,
-    hours,
-    np.ones_like(hours)
-])`}</code></pre>
-    <p>We'll initialize the two study-hour coefficients to 2 and −1, respectively.</p>
-    <pre><code>{`def train(lam, lr=0.02, steps=2000):
-    w = np.array([2., -1., 0.])
-    gaps = [w[0] - w[1]]
-
-    for _ in range(steps):
-        z = X @ w
-        p = np.exp(-np.logaddexp(0, -z))
-
-        grad = X.T @ (p - y) / len(y) + lam * w
-        w -= lr * grad
-
-        gaps.append(w[0] - w[1])
-
-    return np.array(gaps)`}</code></pre>
-    <p>Training the two models,</p>
-    <pre><code>{`unregularized = train(lam=0)
-regularized = train(lam=0.1)`}</code></pre>
-    <p>From our derivation, we expect the first model to preserve the initial weight difference.</p>
-    <LaTeX displayMode math={String.raw`w_1^{(t)}-w_2^{(t)}=3.`} />
-    <p>For the second model,</p>
-    <LaTeX displayMode math={String.raw`w_1^{(t)}-w_2^{(t)}=3(1-0.02\times0.1)^t.`} />
-    <p>We can check this directly.</p>
-    <pre><code>{`t = np.arange(2001)
-
-assert np.allclose(unregularized, 3)
-
-assert np.allclose(
-    regularized,
-    3 * (1 - 0.02 * 0.1)**t
-)`}</code></pre>
-    <p>After 2,000 iterations, we obtain</p>
-    <div className="scroll-table" tabIndex={0}><table><thead><tr><th scope="col">Model</th><th scope="col">Initial weight difference</th><th scope="col">Final weight difference</th></tr></thead><tbody>
-      <tr><td>Without regularization</td><td>3.0000</td><td>3.0000</td></tr>
-      <tr><td>With L2 regularization</td><td>3.0000</td><td>0.0547</td></tr>
-    </tbody></table></div>
-    <p>What I particularly like about this example is that we can predict exactly how the difference between the two weights will evolve before running a single iteration of gradient descent.</p>
-    <p>We don't even need to know whether my friend passed any of his exams.</p>
     <Link href="/blog">Back to Writing</Link>
   </article>;
 }
