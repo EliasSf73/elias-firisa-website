@@ -25,10 +25,10 @@ const LinearRegression = () => {
       <section>
         <h2>Introduction</h2>
         <p>
-          Say I’m playing futsal with friends. Just as I’m about to shoot, someone behind me shouts “Shoot!” I’ve always wondered what they thought I was going to do.
+          Say my friend has a bunch of exams coming up, and I want to predict how well he’ll do on each one.
         </p>
         <p>
-          Suppose I want to predict where the ball lands relative to where I aimed. Let <LaTeX math={String.raw`y`} /> be the horizontal displacement in meters, positive to the right and negative to the left. I could record the distance to the target, the angle of the shot and, for my own curiosity, how many people were shouting.
+          His score probably depends on how much time he spends studying, how many practice problems he solves, how often he attends lectures and how much sleep he gets the night before. Let <LaTeX math={String.raw`y`} /> be his score out of 100.
           I’ll put these measurements in a feature vector <LaTeX math={String.raw`x = [x_1, \ldots, x_d]^\top`} />.
 
         </p>
@@ -43,10 +43,10 @@ const LinearRegression = () => {
 
         <p>
           This is the <strong>least squares perspective</strong>: find the weights <LaTeX math={String.raw`w_1, ..., w_d`} /> and bias <LaTeX math={String.raw`w_0`} /> that minimize the total squared error
-          between the predicted and observed displacements.
+          between the predicted and observed exam scores.
         </p>
         <p>
-          Even if I take two shots from the same spot, at the same angle, with the same people shouting, I doubt the ball will land in exactly the same place. So I’ll write
+          Even if he studies for the same number of hours and solves just as many practice problems, I wouldn’t expect him to get exactly the same score on two different exams. So I’ll write
 
         </p>
 
@@ -80,21 +80,21 @@ const LinearRegression = () => {
 
         </p>
         <p>
-          For the plots below, I’ll keep just one feature, the number of people shouting. Here are three made-up observations.
+          Suppose these are his results from six exams of comparable difficulty. I made up the numbers.
         </p>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-left tabular-nums">
-            <thead><tr><th className="p-2">People shouting (<LaTeX math={String.raw`x`} />)</th><th className="p-2">Displacement (<LaTeX math={String.raw`y`} />, meters)</th></tr></thead>
+            <thead><tr>{["Study hours", "Practice problems", "Attendance (%)", "Sleep (hours)", "Score (%)"].map(name => <th key={name} scope="col" className="p-2">{name}</th>)}</tr></thead>
             <tbody>
-              {[[0, 0.6], [1, 3.0], [2, 1.4]].map(([x, y]) => (
-                <tr key={x} className="border-t border-slate-700"><td className="p-2">{x}</td><td className="p-2">{y.toFixed(1)}</td></tr>
+              {[[2,5,60,5,42], [4,12,75,6,58], [3,15,90,7,72], [7,25,85,8,85], [8,30,95,7,91], [6,20,80,4,55]].map(row => (
+                <tr key={row[0]} className="border-t border-slate-700">{row.map((value, j) => <td key={j} className="p-2">{value}</td>)}</tr>
               ))}
             </tbody>
           </table>
         </div>
 
         <p>
-          In our notation, each row corresponds to a feature vector <LaTeX math={String.raw`x^{(i)}`} />,
+          In our notation, the first four entries of each row correspond to a feature vector <LaTeX math={String.raw`x^{(i)}`} />,
           and the final column (the target) corresponds to <LaTeX math={String.raw`y^{(i)}`} />.
           If the dataset has <LaTeX math={String.raw`n`} /> rows and <LaTeX math={String.raw`d`} /> features, then:
         </p>
@@ -123,7 +123,7 @@ const LinearRegression = () => {
 
         </ul>
         <p>
-          Each blue point represents one shot. The dashed lines show the residuals, the vertical differences between the observations and the fitted line.
+          For the figures, I’ll use only the first three exams, ordered by study time, and fit a line using study hours alone. Each blue point represents one exam. The dashed lines show the residuals, the vertical differences between the observed scores and the fitted line.
 
         </p>
 
@@ -133,25 +133,25 @@ const LinearRegression = () => {
             <line x1="60" y1="310" x2="480" y2="310" stroke="#475569" strokeWidth="1" />
             <line x1="60" y1="310" x2="60" y2="20" stroke="#475569" strokeWidth="1" />
             {/* Axis labels */}
-            <text x="270" y="348" textAnchor="middle" fill="#526274" fontSize="12" fontFamily="inherit">People shouting</text>
-            <text x="18" y="155" textAnchor="middle" fill="#526274" fontSize="12" fontFamily="inherit" transform="rotate(-90, 18, 155)">Displacement (m)</text>
+            <text x="270" y="348" textAnchor="middle" fill="#526274" fontSize="12" fontFamily="inherit">Study hours</text>
+            <text x="18" y="155" textAnchor="middle" fill="#526274" fontSize="12" fontFamily="inherit" transform="rotate(-90, 18, 155)">Exam score (%)</text>
             {/* Grid lines */}
-            {[70, 130, 190, 250].map((y, i) => (
+            {[60, 110, 160, 210, 260].map((y, i) => (
               <line key={`g${i}`} x1="60" y1={y} x2="480" y2={y} stroke="#334155" strokeWidth="0.5" strokeDasharray="4 4" />
             ))}
             {/* Y-axis ticks */}
-            {[{y: 250, l: '1'}, {y: 190, l: '2'}, {y: 130, l: '3'}, {y: 70, l: '4'}].map((t, i) => (
+            {[30,40,50,60,70,80].map(score => ({y: 460 - 5 * score, l: score})).map((t, i) => (
               <text key={`yt${i}`} x="50" y={t.y + 4} textAnchor="end" fill="#64748b" fontSize="10">{t.l}</text>
             ))}
             {/* X-axis ticks */}
-          {[{x: 100, l: '0'}, {x: 270, l: '1'}, {x: 440, l: '2'}].map((t, i) => (
+          {[{x: 100, l: '2'}, {x: 270, l: '3'}, {x: 440, l: '4'}].map((t, i) => (
               <text key={`xt${i}`} x={t.x} y="322" textAnchor="middle" fill="#64748b" fontSize="10">{t.l}</text>
             ))}
             {/* Regression line */}
-          <line x1="100" y1="234" x2="440" y2="186" stroke="#f87171" strokeWidth="2" />
+          <line x1="100" y1={640/3} x2="440" y2={400/3} stroke="#f87171" strokeWidth="2" />
             {/* Data points and residuals */}
             {[
-          {x: 100, y: 274, py: 234}, {x: 270, y: 130, py: 210}, {x: 440, y: 226, py: 186},
+          {x: 100, y: 250, py: 640/3}, {x: 270, y: 100, py: 520/3}, {x: 440, y: 170, py: 400/3},
 
             ].map((p, i) => (
               <g key={`p${i}`}>
@@ -170,7 +170,7 @@ const LinearRegression = () => {
         </div>
 
         <p>
-          For the second shot the fitted line predicts <LaTeX math={String.raw`5/3`} /> meters. The residual is <LaTeX math={String.raw`3-5/3=4/3`} /> meters, so this shot contributes <LaTeX math={String.raw`16/9`} /> to the sum of squared errors.
+          For the exam he studied three hours for, the fitted line predicts <LaTeX math={String.raw`172/3 \approx 57.33`} />. He scored 72. The residual is <LaTeX math={String.raw`72-172/3=44/3`} /> percentage points, so this exam contributes <LaTeX math={String.raw`(44/3)^2`} /> to the sum of squared errors.
 
         </p>
 
@@ -417,9 +417,9 @@ const LinearRegression = () => {
             muted
             playsInline
             preload="none"
-            poster={`${basePath}/videos/least-squares-projection.jpg`}
+            poster={`${basePath}/videos/exam-projection.png`}
           >
-            <source src={`${basePath}/videos/least-squares-projection.mp4`} type="video/mp4" />
+            <source src={`${basePath}/videos/exam-projection.mp4`} type="video/mp4" />
           </video>
           <figcaption className="mt-2 text-sm text-slate-400">
             The same three points, from the scatter plot to data space: every line is a point on the plane, and the best
@@ -438,7 +438,7 @@ const LinearRegression = () => {
           </p>
 
           <p>
-          Now suppose I repeat a shot under the same conditions. How likely am I to observe a displacement close to 3 meters? To answer that, I need a model for the distribution of <LaTeX math={String.raw`y`} /> given <LaTeX math={String.raw`x`} />.
+          Suppose my friend prepares the same way for another exam. How likely is he to score above 60? To answer that, I need a model for the distribution of <LaTeX math={String.raw`y`} /> given <LaTeX math={String.raw`x`} />.
 
           </p>
 
@@ -460,7 +460,7 @@ const LinearRegression = () => {
           </p>
 
           <p>
-          Among continuous distributions on the real line with a fixed mean and finite positive variance, the Gaussian has the highest differential entropy. That alone doesn’t tell me whether the noise in my shots is Gaussian.
+          Among continuous distributions on the real line with a fixed mean and finite positive variance, the Gaussian has the highest differential entropy. That alone doesn’t tell me whether the errors in predicting exam scores are Gaussian. Scores are bounded between 0 and 100, so the Gaussian model is an approximation here.
 
           </p>
 
@@ -475,7 +475,7 @@ const LinearRegression = () => {
           </div>
           <p>
             The goal of maximum likelihood is to choose parameters <LaTeX math={String.raw`w`} /> and {''}<LaTeX math={String.raw`b`} />
-          that maximize the joint conditional density of the observed displacements. Assuming the errors are independent given the inputs, we can write the likelihood as follows.
+          that maximize the joint conditional density of the observed exam scores. Assuming the errors are independent given the inputs, we can write the likelihood as follows.
 
           </p>
 
