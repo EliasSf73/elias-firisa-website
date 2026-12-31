@@ -1,5 +1,5 @@
-@import "tailwindcss";
 @import url("https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/fonts.css");
+@import "tailwindcss";
 
 @theme {
   --font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -210,4 +210,68 @@ p {
 .reading-article .text-center {
   overflow-x: auto;
   max-width: 100%;
+}
+
+
+html[data-theme="paper"] {
+  --paper:#fbfaf6;
+  --plate:#f5f4ed;
+  --ink:#172f32;
+  --muted:#415354;
+  --rule:#d6ddd7;
+  --link:#08665f;
+  --color-slate-500:#566768;
+}
+.container {max-width: 1020px}
+.mast,.endline,.contacts,.heading {display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
+.mast,.endline {font-size:.94rem;padding:1.45rem 0}
+.mast {border-bottom:1px solid var(--rule)}
+.signature {margin-right:auto;color:var(--link)}
+.mast [aria-current],.mast a:hover {color:var(--link);text-decoration:underline;text-underline-offset:7px}
+.endline,.heading {justify-content:space-between}
+.endline {border-top:1px solid var(--rule);color:var(--muted);gap:.6rem}
+.home section,.directory {padding:3.6rem 0;margin:0}
+.home section+section,.entry {border-top:1px solid var(--rule)}
+.home a,.directory a,.endline a,.site-main article a {color:var(--link);text-underline-offset:4px}
+.intro p a,.entry p a,.directory>p a,a:hover {text-decoration:underline}
+.home h1,.directory h1 {font-size:clamp(2.55rem,5.5vw,4.4rem);letter-spacing:-.04em;line-height:1.05;margin-bottom:1.15rem}
+.home h2,.directory h2 {font-size:clamp(2rem,3.5vw,2.65rem);line-height:1.12;margin-bottom:1.4rem}
+.intro,.study {display:grid;align-items:center;grid-template-columns:1fr 22%;column-gap:8%}
+.intro h1 {align-self:end}
+.intro>div {align-self:start}
+.intro img {grid-column:2;grid-row:1/3;width:100%;aspect-ratio: .86;object-fit:cover;object-position:center bottom;border-radius:12px}
+.intro p,.study p,.directory>p {font-size:1.09rem;line-height:1.68;max-width:64ch}
+.home p+p {margin-top:.85rem}
+.contacts {margin-top:1.45rem;gap:1.3rem;font-size:.96rem;font-weight:500}
+.contacts a {display:inline-flex;align-items:center;gap:.45rem}
+.contacts .read {background:var(--link);color:white;padding:.6rem 1rem;border-radius:6px}
+.study {grid-template-columns:1fr 42%;gap:7%}
+.study small,.entry small {display:block;font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--link)}
+.study h2 {margin-top:.8rem}
+.study figcaption {font-size:.86rem;color:var(--muted)}
+.entry {display:grid;grid-template-columns:24% 1fr;gap:4%;padding:1.35rem 0;line-height:1.55}
+.entry h3 {font-size:1.55rem;line-height:1.22;margin-bottom:.4rem}
+.entry small {padding-top:.38rem}
+.entry span {color:var(--muted);font-size:.94rem}
+.heading {margin-bottom:1.45rem;gap:.5rem}
+.heading h2 {margin:0}
+.directory>p {margin-bottom:2.4rem}
+.directory h2 {margin-top:2.5rem}
+.home summary {cursor:pointer;color:var(--link);padding:1rem 0}
+@media(max-width:760px){
+  .mast {gap:1rem;font-size:.9rem;padding:1rem 0}
+  .signature svg {width:38px}
+  .home section,.directory {padding:2.2rem 0}
+  .intro {grid-template-columns:1fr 22%;gap:1.2rem 4%}
+  .intro img {grid-row:1;max-width:110px;justify-self:end}
+  .intro h1 {align-self:center;margin:0;font-size:clamp(2rem,9vw,3.6rem)}
+  .intro>div {grid-column:1/-1}
+  .intro p,.study p,.directory>p {font-size:1rem}
+  .study,.entry {grid-template-columns:1fr;gap:.45rem}
+  .study {gap:2rem}
+  .flow-hero {max-width:430px;justify-self:center;width:100%}
+  .contacts {font-size:.9rem;gap:1rem}
+  .container {padding-inline:5%}
+  .flow-hero button {padding-inline:.45rem}
+  .flow-hero div.absolute {padding-inline:.5rem}
 }

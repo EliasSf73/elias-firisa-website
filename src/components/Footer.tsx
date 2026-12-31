@@ -1,12 +1,8 @@
-const Footer = () => {
-  return (
-    <footer className="mt-20 border-t border-slate-700/70 py-8 text-sm text-slate-500">
-      <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-center">
-        <p>&copy; {new Date().getFullYear()} Elias Firisa</p>
-        <p>Updated October 2026</p>
-      </div>
-    </footer>
-  );
-};
+import { contactLinks } from "@/data/site";
 
-export default Footer;
+export default function Footer() {
+  return <footer className="endline">
+    <span>© {new Date().getFullYear()} Elias Firisa</span>
+    <a href={contactLinks[0].href}>{contactLinks[0].value}</a>
+  </footer>;
+}
