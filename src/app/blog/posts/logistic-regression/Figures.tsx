@@ -201,7 +201,7 @@ export function Training(){
   const reg=useMemo(()=>run(a,b,lr,lambda),[a,b,lr,lambda]);
   const gap=(p:Point[])=> (t:number)=>{const [x,y]=p[Math.round(t)];return x-y;};
   const extent=Math.max(1,Math.ceil(Math.abs(a-b)));
-  return <Figure title="05  ·  Training with duplicate features" reset={()=>{setA(2);setB(-1);setLR(.02);setLambda(.1);setStep(2000)}}>
+  return <Figure title="04  ·  Training with duplicate features" reset={()=>{setA(2);setB(-1);setLR(.02);setLambda(.1);setStep(2000)}}>
     <div className="pair">
       <Slider label="Initial w₁" value={a} set={setA} min={-2} max={2} step={.1}/>
       <Slider label="Initial w₂" value={b} set={setB} min={-2} max={2} step={.1}/>
@@ -215,6 +215,6 @@ export function Training(){
     </div>
     <Plot title="Weight difference vs. training step" x={[0,2000]} y={a>=b?[-.1*extent,1.1*extent]:[-1.1*extent,.1*extent]} cursor={step}
       lines={[{name:"Ordinary",color:blue,f:gap(plain)},{name:"L2",color:red,f:gap(reg)}]}/>
-    <figcaption>Drag the step slider to trace both paths. Open circles mark initialization. The contours use two copies of study hours without an intercept. The same gap formula holds with an intercept in the NumPy example below.</figcaption>
+    <figcaption>Drag the step slider to trace both paths. Open circles mark initialization. The contours use two copies of study hours without an intercept.</figcaption>
   </Figure>;
 }
