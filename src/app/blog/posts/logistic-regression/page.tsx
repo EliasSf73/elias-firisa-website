@@ -27,6 +27,7 @@ export default function LogisticRegression() {
     <p className="subtitle"><em>From Bernoulli likelihood to the geometry of logistic regression.</em></p>
     <p className="date">December 31, 2026</p>
     <p>This note assumes basic linear algebra, probability and multivariable calculus. Familiarity with maximum likelihood estimation would also be helpful.</p>
+    <Notes />
     <h2>1. Introduction</h2>
     <p>In my <Link href="/blog/posts/slug">previous note on linear regression</Link>, we tried to predict my friend's exam scores based on how much time he spent studying, how many practice problems he solved, his lecture attendance and how much sleep he got the night before each exam.</p>
     <p>Now suppose he tells me he doesn't particularly care what score he gets as long as he passes.</p>
@@ -256,7 +257,6 @@ A'(\eta)&=\frac{\sum_y T(y)h(y)e^{\eta T(y)}}{\sum_y h(y)e^{\eta T(y)}}\\
     <LaTeX displayMode math={String.raw`\begin{aligned}A''(\eta)&=\mathbb E_\eta[T(Y)^2]-\mathbb E_\eta[T(Y)]^2\\&=\operatorname{Var}_\eta(T(Y)).\end{aligned}`} />
     <p>For the Bernoulli distribution, the sufficient statistic is simply <LaTeX math={String.raw`Y`} />.</p>
     <p>We'll see how these two derivatives relate to the gradient and Hessian of our loss function.</p>
-    <Notes />
     <h2>5. Computing the gradient</h2>
     <p>As we did in linear regression, let's incorporate the intercept into the weight vector.</p>
     <LaTeX displayMode math={String.raw`\tilde x=\begin{bmatrix}x\\1\end{bmatrix},\qquad\tilde w=\begin{bmatrix}w\\b\end{bmatrix}.`} />
