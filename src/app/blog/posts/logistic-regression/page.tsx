@@ -33,13 +33,13 @@ export default function LogisticRegression() {
     <p>Fair enough.</p>
     <p>Can we predict the probability that he'll pass?</p>
     <p>Let's bring back our dataset from the previous note. Assuming that the passing score is 60, we can assign a binary label to each observation.</p>
-    <div className="scroll-table" tabIndex={0}><table><thead><tr><th scope="col">Study hours</th><th scope="col">Practice problems</th><th scope="col">Attendance (%)</th><th scope="col">Sleep (hours)</th><th scope="col">Score (%)</th><th scope="col">Passed</th></tr></thead><tbody>
-      <tr><td>2</td><td>5</td><td>60</td><td>5</td><td>42</td><td>0</td></tr>
-      <tr><td>4</td><td>12</td><td>75</td><td>6</td><td>58</td><td>0</td></tr>
-      <tr><td>3</td><td>15</td><td>90</td><td>7</td><td>72</td><td>1</td></tr>
-      <tr><td>7</td><td>25</td><td>85</td><td>8</td><td>85</td><td>1</td></tr>
-      <tr><td>8</td><td>30</td><td>95</td><td>7</td><td>91</td><td>1</td></tr>
-      <tr><td>6</td><td>20</td><td>80</td><td>4</td><td>55</td><td>0</td></tr>
+    <div className="scroll-table" tabIndex={0}><table><thead><tr><th scope="col">Course</th><th scope="col">Study hours</th><th scope="col">Practice problems</th><th scope="col">Attendance (%)</th><th scope="col">Sleep (hours)</th><th scope="col">Score (%)</th><th scope="col">Passed</th></tr></thead><tbody>
+      <tr><td>Calculus</td><td>2</td><td>5</td><td>60</td><td>5</td><td>42</td><td>0</td></tr>
+      <tr><td>Physics</td><td>4</td><td>12</td><td>75</td><td>6</td><td>58</td><td>0</td></tr>
+      <tr><td>Probability</td><td>3</td><td>15</td><td>90</td><td>7</td><td>72</td><td>1</td></tr>
+      <tr><td>Linear Algebra</td><td>7</td><td>25</td><td>85</td><td>8</td><td>85</td><td>1</td></tr>
+      <tr><td>Machine Learning</td><td>8</td><td>30</td><td>95</td><td>7</td><td>91</td><td>1</td></tr>
+      <tr><td>Statistics</td><td>6</td><td>20</td><td>80</td><td>4</td><td>55</td><td>0</td></tr>
     </tbody></table></div>
     <p>Let <LaTeX math={String.raw`S`} /> represent the exam score and <LaTeX math={String.raw`Y`} /> represent the outcome.</p>
     <LaTeX displayMode math={String.raw`Y=\begin{cases}1,&S\geq60\\0,&S<60\end{cases}`} />
@@ -160,10 +160,10 @@ p&=\frac{e^z}{1+e^z}.
     <p>Notice that the conditional variance depends on the conditional mean. We'll encounter this expression again when we compute the Hessian.</p>
     <h3>Probability and likelihood</h3>
     <p>Suppose two models give us the following predictions for the first three exams.</p>
-    <div className="scroll-table" tabIndex={0}><table><thead><tr><th scope="col">Exam</th><th scope="col">Actual outcome</th><th scope="col">Model A</th><th scope="col">Model B</th></tr></thead><tbody>
-      <tr><td>1</td><td>Fail</td><td>0.10</td><td>0.40</td></tr>
-      <tr><td>2</td><td>Fail</td><td>0.20</td><td>0.45</td></tr>
-      <tr><td>3</td><td>Pass</td><td>0.90</td><td>0.55</td></tr>
+    <div className="scroll-table" tabIndex={0}><table><thead><tr><th scope="col">Course</th><th scope="col">Exam</th><th scope="col">Actual outcome</th><th scope="col">Model A</th><th scope="col">Model B</th></tr></thead><tbody>
+      <tr><td>Calculus</td><td>1</td><td>Fail</td><td>0.10</td><td>0.40</td></tr>
+      <tr><td>Physics</td><td>2</td><td>Fail</td><td>0.20</td><td>0.45</td></tr>
+      <tr><td>Probability</td><td>3</td><td>Pass</td><td>0.90</td><td>0.55</td></tr>
     </tbody></table></div>
     <p>Both models classify all three exams correctly if we use a threshold of 0.5.</p>
     <p>How do we decide which model gives a better account of the observed outcomes?</p>
@@ -290,7 +290,7 @@ A'(\eta)&=\frac{\sum_y T(y)h(y)e^{\eta T(y)}}{\sum_y h(y)e^{\eta T(y)}}\\
     <LaTeX displayMode math={String.raw`\underbrace{X^\top}_{d\times n}\underbrace{(p-y)}_{n\times1}=\underbrace{\nabla_wJ}_{d\times1}.`} />
     <p>The gradient has the same dimensions as the parameter vector, as expected.</p>
     <h3>What does a gradient update actually do?</h3>
-    <p>Consider the third exam in our dataset. My friend scored 72 and passed.</p>
+    <p>Consider the third exam in our dataset, Probability. My friend scored 72 and passed.</p>
     <p>Suppose our model assigned him only a 10% chance of passing.</p>
     <p>Then</p>
     <LaTeX displayMode math={String.raw`p-y=0.1-1=-0.9.`} />
@@ -375,13 +375,13 @@ A'(\eta)&=\frac{\sum_y T(y)h(y)e^{\eta T(y)}}{\sum_y h(y)e^{\eta T(y)}}\\
     <h2>7. Can different weights produce exactly the same predictions?</h2>
     <p>Let's say I accidentally entered my friend's study hours twice while preparing the dataset.</p>
     <p>For simplicity, we'll temporarily ignore the remaining features and the intercept.</p>
-    <div className="scroll-table" tabIndex={0}><table><thead><tr><th scope="col">Study hours</th><th scope="col">Study hours (again)</th><th scope="col">Passed</th></tr></thead><tbody>
-      <tr><td>2</td><td>2</td><td>0</td></tr>
-      <tr><td>4</td><td>4</td><td>0</td></tr>
-      <tr><td>3</td><td>3</td><td>1</td></tr>
-      <tr><td>7</td><td>7</td><td>1</td></tr>
-      <tr><td>8</td><td>8</td><td>1</td></tr>
-      <tr><td>6</td><td>6</td><td>0</td></tr>
+    <div className="scroll-table" tabIndex={0}><table><thead><tr><th scope="col">Course</th><th scope="col">Study hours</th><th scope="col">Study hours (again)</th><th scope="col">Passed</th></tr></thead><tbody>
+      <tr><td>Calculus</td><td>2</td><td>2</td><td>0</td></tr>
+      <tr><td>Physics</td><td>4</td><td>4</td><td>0</td></tr>
+      <tr><td>Probability</td><td>3</td><td>3</td><td>1</td></tr>
+      <tr><td>Linear Algebra</td><td>7</td><td>7</td><td>1</td></tr>
+      <tr><td>Machine Learning</td><td>8</td><td>8</td><td>1</td></tr>
+      <tr><td>Statistics</td><td>6</td><td>6</td><td>0</td></tr>
     </tbody></table></div>
     <p>Our design matrix is</p>
     <LaTeX displayMode math={String.raw`X=\begin{bmatrix}2&2\\4&4\\3&3\\7&7\\8&8\\6&6\end{bmatrix}.`} />
@@ -446,13 +446,13 @@ A'(\eta)&=\frac{\sum_y T(y)h(y)e^{\eta T(y)}}{\sum_y h(y)e^{\eta T(y)}}\\
     <h2>8. Does a strictly convex loss guarantee that we have a solution?</h2>
     <p>Let's return to our original dataset.</p>
     <p>There is something a little suspicious about the attendance column.</p>
-    <div className="scroll-table" tabIndex={0}><table><thead><tr><th scope="col">Attendance (%)</th><th scope="col">Passed</th></tr></thead><tbody>
-      <tr><td>60</td><td>0</td></tr>
-      <tr><td>75</td><td>0</td></tr>
-      <tr><td>80</td><td>0</td></tr>
-      <tr><td>85</td><td>1</td></tr>
-      <tr><td>90</td><td>1</td></tr>
-      <tr><td>95</td><td>1</td></tr>
+    <div className="scroll-table" tabIndex={0}><table><thead><tr><th scope="col">Course</th><th scope="col">Attendance (%)</th><th scope="col">Passed</th></tr></thead><tbody>
+      <tr><td>Calculus</td><td>60</td><td>0</td></tr>
+      <tr><td>Physics</td><td>75</td><td>0</td></tr>
+      <tr><td>Statistics</td><td>80</td><td>0</td></tr>
+      <tr><td>Linear Algebra</td><td>85</td><td>1</td></tr>
+      <tr><td>Probability</td><td>90</td><td>1</td></tr>
+      <tr><td>Machine Learning</td><td>95</td><td>1</td></tr>
     </tbody></table></div>
     <p>Apparently, my friend could have saved himself the trouble of studying and just attended lectures.</p>
     <p>At least that's what these six observations might lead us to believe.</p>
@@ -469,11 +469,11 @@ A'(\eta)&=\frac{\sum_y T(y)h(y)e^{\eta T(y)}}{\sum_y h(y)e^{\eta T(y)}}\\
     <p>For every exam he failed,</p>
     <LaTeX displayMode math={String.raw`a_i-82.5<0.`} />
     <p>What happens as we increase <LaTeX math={String.raw`c`} />?</p>
-    <div className="scroll-table" tabIndex={0}><table><thead><tr><th scope="col">Attendance</th><th scope="col">Actual outcome</th><th scope="col"><LaTeX math={String.raw`c=0.1`} /></th><th scope="col"><LaTeX math={String.raw`c=1`} /></th><th scope="col"><LaTeX math={String.raw`c=5`} /></th></tr></thead><tbody>
-      <tr><td>75</td><td>0</td><td>0.321</td><td>0.00055</td><td>≈0</td></tr>
-      <tr><td>80</td><td>0</td><td>0.438</td><td>0.076</td><td>≈0</td></tr>
-      <tr><td>85</td><td>1</td><td>0.562</td><td>0.924</td><td>≈1</td></tr>
-      <tr><td>90</td><td>1</td><td>0.679</td><td>0.99945</td><td>≈1</td></tr>
+    <div className="scroll-table" tabIndex={0}><table><thead><tr><th scope="col">Course</th><th scope="col">Attendance</th><th scope="col">Actual outcome</th><th scope="col"><LaTeX math={String.raw`c=0.1`} /></th><th scope="col"><LaTeX math={String.raw`c=1`} /></th><th scope="col"><LaTeX math={String.raw`c=5`} /></th></tr></thead><tbody>
+      <tr><td>Physics</td><td>75</td><td>0</td><td>0.321</td><td>0.00055</td><td>≈0</td></tr>
+      <tr><td>Statistics</td><td>80</td><td>0</td><td>0.438</td><td>0.076</td><td>≈0</td></tr>
+      <tr><td>Linear Algebra</td><td>85</td><td>1</td><td>0.562</td><td>0.924</td><td>≈1</td></tr>
+      <tr><td>Probability</td><td>90</td><td>1</td><td>0.679</td><td>0.99945</td><td>≈1</td></tr>
     </tbody></table></div>
     <p>The classification boundary remains at 82.5%.</p>
     <p>However, the model becomes increasingly confident in its predictions.</p>

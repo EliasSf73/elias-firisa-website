@@ -84,9 +84,9 @@ const LinearRegression = () => {
         </p>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-left tabular-nums">
-            <thead><tr>{["Study hours", "Practice problems", "Attendance (%)", "Sleep (hours)", "Score (%)"].map(name => <th key={name} scope="col" className="p-2">{name}</th>)}</tr></thead>
+            <thead><tr>{["Course", "Study hours", "Practice problems", "Attendance (%)", "Sleep (hours)", "Score (%)"].map(name => <th key={name} scope="col" className="p-2">{name}</th>)}</tr></thead>
             <tbody>
-              {[[2,5,60,5,42], [4,12,75,6,58], [3,15,90,7,72], [7,25,85,8,85], [8,30,95,7,91], [6,20,80,4,55]].map(row => (
+              {[["Calculus", 2,5,60,5,42], ["Physics", 4,12,75,6,58], ["Probability", 3,15,90,7,72], ["Linear Algebra", 7,25,85,8,85], ["Machine Learning", 8,30,95,7,91], ["Statistics", 6,20,80,4,55]].map(row => (
                 <tr key={row[0]} className="border-t border-slate-700">{row.map((value, j) => <td key={j} className="p-2">{value}</td>)}</tr>
               ))}
             </tbody>
@@ -94,7 +94,7 @@ const LinearRegression = () => {
         </div>
 
         <p>
-          In our notation, the first four entries of each row correspond to a feature vector <LaTeX math={String.raw`x^{(i)}`} />,
+          In our notation, the four measurements after the course name correspond to a feature vector <LaTeX math={String.raw`x^{(i)}`} />,
           and the final column (the target) corresponds to <LaTeX math={String.raw`y^{(i)}`} />.
           If the dataset has <LaTeX math={String.raw`n`} /> rows and <LaTeX math={String.raw`d`} /> features, then:
         </p>
@@ -170,7 +170,7 @@ const LinearRegression = () => {
         </div>
 
         <p>
-          For the exam he studied three hours for, the fitted line predicts <LaTeX math={String.raw`172/3 \approx 57.33`} />. He scored 72. The residual is <LaTeX math={String.raw`72-172/3=44/3`} /> percentage points, so this exam contributes <LaTeX math={String.raw`(44/3)^2`} /> to the sum of squared errors.
+          For Probability, which he studied three hours for, the fitted line predicts <LaTeX math={String.raw`172/3 \approx 57.33`} />. He scored 72. The residual is <LaTeX math={String.raw`72-172/3=44/3`} /> percentage points, so this exam contributes <LaTeX math={String.raw`(44/3)^2`} /> to the sum of squared errors.
 
         </p>
 
