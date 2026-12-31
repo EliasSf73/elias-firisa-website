@@ -317,11 +317,9 @@ export default function FlowHero() {
         </div>
       </div>
       <figcaption className="mt-3 text-sm leading-relaxed text-slate-500">
-        Each dot starts as a Gaussian sample and follows the flow-matching ODE{" "}
-        <span className="font-mono text-slate-400">dx/dt = v(x, t)</span> to the target. The velocity is computed
-        exactly, so paths never cross, and the same ODE run backwards returns every dot to where it began. Colour marks
-        where each dot started.
+        Each dot starts as a sample of Gaussian noise. Choose a shape to see how the velocity field moves the dots toward it. Color tracks where each dot started.
       </figcaption>
     </figure>
   );
 }
+

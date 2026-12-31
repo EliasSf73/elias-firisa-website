@@ -3,19 +3,21 @@ import { writings } from "@/data/site";
 
 const basePath = process.env.NODE_ENV === "production" ? "/elias-firisa-website" : "";
 
+export const metadata = { title: "Writing | Elias Firisa" };
+
 const Blog = () => {
   return (
-    <div className="min-h-screen pb-14 pt-10 text-slate-100">
+    <div className="directory text-slate-100">
       <section className="max-w-4xl">
         <h1 className="text-5xl font-display text-slate-100 md:text-6xl">
           Writing
         </h1>
         <p className="mt-6 max-w-3xl text-lg text-slate-300">
-          Longer explanations, open notes on diffusion and flow models, and the recorded sessions that go with them.
+          Notes, recorded discussions and essays.
         </p>
       </section>
 
-      <section className="mt-16 space-y-10">
+      <section className="mt-10 space-y-10">
         {writings.map((post) => (
           <article key={post.title} className="max-w-4xl border-t border-slate-700/70 pt-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -57,7 +59,7 @@ const Blog = () => {
               className="mt-5 inline-flex text-sm font-semibold text-slate-200 underline decoration-slate-500 underline-offset-4 transition hover:text-slate-50"
             >
               {post.action ?? "Read article"}
-              {post.external ? " \u2197" : ""}
+             
             </Link>
           </article>
         ))}
@@ -68,3 +70,4 @@ const Blog = () => {
 };
 
 export default Blog;
+
