@@ -24,16 +24,16 @@ export const saiUrl = "https://saitechhq.com/";
 
 export const experience: Role[] = [
   { role: "AI Engineer", org: "SAI Technologies", orgHref: saiUrl, dates: "Sep 2025 – present" },
-  { role: "Undergraduate Researcher", org: "U-AIM Lab, KAIST", dates: "Sep 2025 – Aug 2026" },
+  { role: "Undergraduate Researcher", org: "U-AIM Lab, KAIST", orgHref: "https://sanctusfactory.com/u-aim/", dates: "Sep 2025 – Aug 2026" },
   { role: "ML Engineer Intern", org: "MolpaxBio", dates: "Jun – Sep 2025" },
-  { role: "Research Intern", org: "Decision Brain Dynamics Lab, KAIST", dates: "Dec 2024 – Jun 2025" },
+  { role: "Research Intern", org: "Decision Brain Dynamics Lab, KAIST", orgHref: "https://raphe.kaist.ac.kr/", dates: "Dec 2024 – Jun 2025" },
   {
     role: "Research Intern",
     org: "WormLab, University of Leeds",
     orgHref: "http://wormlab.eu/",
     dates: "Jun – Aug 2024",
   },
-  { role: "Undergraduate Researcher", org: "Brain-Machine Intelligence Lab, KAIST", dates: "Feb – Nov 2024" },
+  { role: "Undergraduate Researcher", org: "Brain-Machine Intelligence Lab, KAIST", orgHref: "https://aibrain.kaist.ac.kr/", dates: "Feb – Nov 2024" },
 ];
 
 export const honors = [
